@@ -44,7 +44,40 @@ async function loadSchedules(){await loadTable("training_schedules","SCHEDULES")
 async function openRewards(){show("rewards");await refreshRewards()}
 async function refreshRewards(){if(!currentUser)return;const {data:points,error}=await db.from("trainee_points").select("points_balance,current_streak,last_visit_date").eq("user_id",currentUser.id).maybeSingle();if(error){say("pointsBalance","Unavailable");say("streakValue",error.message)}else{say("pointsBalance",(points?.points_balance??0)+" points");say("streakValue","Current streak: "+(points?.current_streak??0)+" days")}const {data:history,error:he}=await db.from("reward_redemptions").select("id,artist_group,access_minutes,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(10);say("redemptionHistory",he?he.message:history?.length?history.map(x=>`${x.artist_group} · ${x.access_minutes} minutes · ${x.status} · ${new Date(x.created_at).toLocaleString()}`).join("\n"):"No redemptions yet.");const {data:windows,error:we}=await db.from("artist_access_windows").select("artist_group,starts_at,expires_at").eq("trainee_id",currentUser.id).gt("expires_at",new Date().toISOString()).order("expires_at");say("activeWindows",we?we.message:windows?.length?windows.map(x=>`${x.artist_group} · expires ${new Date(x.expires_at).toLocaleString()}`).join("\n"):"No active access windows.")}
 async function loadPoints(){await openRewards()}
-async function claimPoints(){if(!currentUser)return show("login");say("pointsMsg","Claiming daily points...");say("pointsMsg2","Claiming daily points...");const {data,error}=await db.rpc("claim_daily_points");const message=error?error.message:(Array.isArray(data)?JSON.stringify(data[0]):JSON.stringify(data));say("pointsMsg",message);say("pointsMsg2",message);if(!error)await refreshRewards()}
+async function claimPoints(){
+  if(!currentUser)return show("login");
+
+  say("pointsMsg","Processing daily check-in...");
+  say("pointsMsg2","Processing daily check-in...");
+
+  const {data,error}=await db.rpc("claim_daily_points");
+
+  if(error){
+    say("pointsMsg",error.message);
+    say("pointsMsg2",error.message);
+    return;
+  }
+
+  const result=Array.isArray(data)?data[0]:data;
+  let message="Daily check-in processed.";
+
+  if(result && typeof result==="object"){
+    if(result.awarded_today===true){
+      message="Your daily 5 points have been awarded!";
+    }else if(result.awarded_today===false){
+      message="Your daily points have already been claimed.";
+    }
+
+    if(result.points_balance!==undefined){
+      message+=" Your balance: "+result.points_balance+" points.";
+    }
+  }
+
+  say("pointsMsg",message);
+  say("pointsMsg2",message);
+
+  await refreshRewards();
+}
 async function redeemArtistAccess(){if(!currentUser)return show("login");const group=val("rewardArtistGroup");$("redeemButton").disabled=true;say("redeemMsg","Processing redemption...");const {data,error}=await db.rpc("redeem_artist_access",{p_artist_group:group});$("redeemButton").disabled=false;if(error){say("redeemMsg",error.message);return}say("redeemMsg","Redemption request completed. Refreshing your balance and access status.");await refreshRewards();if(data)say("redeemMsg","Redemption result: "+JSON.stringify(data))}
 async function uploadPractice(){const file=$("practiceFile").files[0];if(!file)return say("practiceMsg","Choose a file first.");if(!currentUser)return say("practiceMsg","Please sign in again.");if(file.size>50*1024*1024)return say("practiceMsg","File must be smaller than 50 MB.");say("practiceMsg","Uploading...");const path=currentUser.id+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const {data,error}=await db.storage.from("trainee-practice-submissions").upload(path,file);say("practiceMsg",error?error.message:"File uploaded to storage: "+data.path+". A linked submission record is not yet created.")}
 async function createAnnouncement(){if(!isManager())return say("announcementMsg","Founder/CEO/admin access required.");const title=val("announcementTitle"),content=val("announcementBody");if(!title||!content)return say("announcementMsg","Enter title and details.");const {error}=await db.from("announcements").insert({title,content,created_by:currentUser.id});say("announcementMsg",error?error.message:"Announcement saved.")}
