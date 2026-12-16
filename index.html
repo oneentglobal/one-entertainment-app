@@ -49,4 +49,62 @@ async function redeemArtistAccess(){if(!currentUser)return show("login");const g
 async function uploadPractice(){const file=$("practiceFile").files[0];if(!file)return say("practiceMsg","Choose a file first.");if(!currentUser)return say("practiceMsg","Please sign in again.");if(file.size>50*1024*1024)return say("practiceMsg","File must be smaller than 50 MB.");say("practiceMsg","Uploading...");const path=currentUser.id+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const {data,error}=await db.storage.from("trainee-practice-submissions").upload(path,file);say("practiceMsg",error?error.message:"File uploaded to storage: "+data.path+". A linked submission record is not yet created.")}
 async function createAnnouncement(){if(!isManager())return say("announcementMsg","Founder/CEO/admin access required.");const title=val("announcementTitle"),content=val("announcementBody");if(!title||!content)return say("announcementMsg","Enter title and details.");const {error}=await db.from("announcements").insert({title,content,created_by:currentUser.id});say("announcementMsg",error?error.message:"Announcement saved.")}
 async function createSchedule(){if(!isManager())return say("scheduleMsg","Founder/CEO/admin access required.");const title=val("scheduleTitle"),date=val("scheduleDate"),time=val("scheduleTime"),group=val("scheduleGroup"),description=val("scheduleDetails");if(!title||!date||!time||!group)return say("scheduleMsg","Complete title, date, time and group.");const {error}=await db.from("training_schedules").insert({title,schedule_date:date,schedule_time:time,group_name:group,description,created_by:currentUser.id});say("scheduleMsg",error?error.message:"Schedule saved.")}
-async function showProfile(){if(!currentUser)return;const table=currentRole==="staff"?"staff_profiles":currentRole==="artist"?"artist_profiles":"trainee_profiles";const {data,error}=await db.from(table).selec
+async function showProfile(){if(!currentUser)return;const table=currentRole==="staff"?"staff_profiles":currentRole==="artist"?"artist_profiles":"trainee_profiles";const {data,error}=await db.from(table).select("*").eq("user_id",currentUser.id).maybeSingle();
+
+  if(error){
+    renderPanel("<h2>PROFILE</h2><p>"+error.message+"</p>");
+    return;
+  }
+
+  const box=document.createElement("div");
+  box.innerHTML="<h2>MY PROFILE</h2>";
+
+  Object.entries(data||{}).filter(([k])=>k!=="user_id").forEach(([k,v])=>{
+    const p=document.createElement("p");
+    p.textContent=k.replaceAll("_"," ")+": "+String(v??"");
+    box.appendChild(p);
+  });
+
+  renderPanel("");
+  $("mainPanel").replaceChildren(box);
+  show("dashboard");
+}
+
+async function createTrainingGroup(){
+  if(!currentUser)return say("groupCreateMsg","Please sign in first.");
+  if(!isManager())return say("groupCreateMsg","Founder/CEO/admin access required.");
+
+  const name=val("newGroupName");
+  const category=val("newGroupCategory");
+
+  if(!name||!category)return say("groupCreateMsg","Enter both fields.");
+
+  say("groupCreateMsg","Creating group...");
+
+  const {error}=await db.from("training_groups").insert({
+    name:name,
+    category:category
+  });
+
+  if(error)return say("groupCreateMsg",error.message);
+
+  say("groupCreateMsg","Group created successfully.");
+  $("newGroupName").value="";
+  $("newGroupCategory").value="";
+  await loadGroups();
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_IN"&&session?.user&&!currentUser){
+    openAccount(session.user);
+  }
+});
+
+(async()=>{
+  const {data}=await db.auth.getSession();
+  if(data.session)await openAccount(data.session.user);
+})();
+</script>
+</body>
+</html>
+
