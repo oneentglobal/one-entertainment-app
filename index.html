@@ -54,6 +54,24 @@
 
 <section id="management" class="screen"><h1>MANAGEMENT</h1><div class="card"><h2>Create announcement</h2><input id="announcementTitle" placeholder="Title"><textarea id="announcementBody" placeholder="Details"></textarea><button onclick="createAnnouncement()">PUBLISH</button><p id="announcementMsg" class="msg"></p></div>
 <div class="card"><h2>Create training schedule</h2><input id="scheduleTitle" placeholder="Schedule title"><input id="scheduleDate" type="date"><input id="scheduleTime" type="time"><input id="scheduleGroup" placeholder="Assigned group ID/name"><textarea id="scheduleDetails" placeholder="Instructions"></textarea><button onclick="createSchedule()">SAVE SCHEDULE</button><p id="scheduleMsg" class="msg"></p></div><button class="secondary" onclick="show('dashboard')">BACK</button></section>
+<div class="card">
+  <h2>Create Training Group</h2>
+
+  <label>Group Name</label>
+  <input id="newGroupName" placeholder="Enter group name">
+
+  <label>Category</label>
+  <select id="newGroupCategory">
+    <option value="">Select category</option>
+    <option value="Vocal">Vocal</option>
+    <option value="Dance">Dance</option>
+    <option value="Rap">Rap</option>
+    <option value="Performance">Performance</option>
+  </select>
+
+  <button onclick="createTrainingGroup()">CREATE GROUP</button>
+  <p id="groupCreateMsg" class="msg"></p>
+</div>
 </main>
 <nav id="bottomNav" class="nav"><button id="navHome" class="active" onclick="navHome()">⌂<br>Home</button><button onclick="loadGroups()">▤<br>Groups</button><button onclick="loadArtists()">☆<br>Artists</button><button onclick="showProfile()">○<br>Profile</button></nav>
 <script>
@@ -108,7 +126,39 @@ async function uploadPractice(){const file=$("practiceFile").files[0];if(!file)r
 async function createAnnouncement(){if(currentRole!=="staff")return say("announcementMsg","Staff access required.");const title=val("announcementTitle"),content=val("announcementBody");if(!title||!content)return say("announcementMsg","Enter title and details.");const {error}=await db.from("announcements").insert({title,content,created_by:currentUser.id});say("announcementMsg",error?error.message:"Announcement saved.")}
 async function createSchedule(){if(currentRole!=="staff")return say("scheduleMsg","Staff access required.");const title=val("scheduleTitle"),date=val("scheduleDate"),time=val("scheduleTime"),group=val("scheduleGroup"),description=val("scheduleDetails");if(!title||!date||!time||!group)return say("scheduleMsg","Complete title, date, time and group.");const {error}=await db.from("training_schedules").insert({title,schedule_date:date,schedule_time:time,group_name:group,description,created_by:currentUser.id});say("scheduleMsg",error?error.message:"Schedule saved.")}
 async function showProfile(){if(!currentUser)return;const table=currentRole==="staff"?"staff_profiles":currentRole==="artist"?"artist_profiles":"trainee_profiles";const {data,error}=await db.from(table).select("*").eq("user_id",currentUser.id).maybeSingle();if(error)return renderPanel("<h2>PROFILE</h2><p>"+error.message+"</p>");const box=document.createElement("div");box.innerHTML="<h2>MY PROFILE</h2>";Object.entries(data||{}).filter(([k])=>k!=="user_id").forEach(([k,v])=>{const p=document.createElement("p");p.textContent=k.replaceAll("_"," ")+": "+(Array.isArray(v)?v.join(", "):String(v??""));box.appendChild(p)});renderPanel("");$("mainPanel").replaceChildren(box);show("dashboard")}
-db.auth.onAuthStateChange(async(event,session)=>{if(event==="SIGNED_IN"&&session?.user&&!currentUser)await openAccount(session.user)});
+async function createTrainingGroup() {
+  if (!currentUser) {
+    return say("groupCreateMsg", "Please sign in first.");
+  }
+
+  if (!["founder", "ceo", "admin"].includes(currentRole)) {
+    return say("groupCreateMsg", "Management access required.");
+  }
+
+  const name = val("newGroupName");
+  const category = val("newGroupCategory");
+
+  if (!name || !category) {
+    return say("groupCreateMsg", "Enter both fields.");
+  }
+
+  say("groupCreateMsg", "Creating group...");
+
+  const { error } = await db
+    .from("training_groups")
+    .insert({ name: name, category: category });
+
+  if (error) {
+    return say("groupCreateMsg", error.message);
+  }
+
+  say("groupCreateMsg", "Group created successfully!");
+  document.getElementById("newGroupName").value = "";
+  document.getElementById("newGroupCategory").value = "";
+
+  await loadGroups();
+}
+ db.auth.onAuthStateChange(async(event,session)=>{if(event==="SIGNED_IN"&&session?.user&&!currentUser)await openAccount(session.user)});
 (async()=>{const {data}=await db.auth.getSession();if(data.session)await openAccount(data.session.user)})();
 </script>
 </body>
