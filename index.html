@@ -6,72 +6,20 @@
 <title>ON:E Entertainment</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#080808;color:#eee;font:15px Arial,sans-serif;padding-bottom:78px}header{padding:22px;text-align:center;border-bottom:1px solid #333}.logo{font-size:34px;letter-spacing:7px}.sub{font-size:11px;letter-spacing:4px;color:#999;margin-top:8px}main{max-width:900px;margin:auto;padding:18px}h1,h2,h3{font-weight:400;letter-spacing:1.5px}h1{font-size:23px}h2{font-size:18px}.muted,small{color:#999}.card{background:#141414;border:1px solid #333;border-radius:10px;padding:17px;margin:13px 0}input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;background:#090909;color:#fff;border:1px solid #555;border-radius:5px}textarea{min-height:85px}button{padding:11px 15px;margin:4px 5px 4px 0;background:#eee;color:#111;border:0;border-radius:5px;cursor:pointer}button.secondary{background:#222;color:#eee;border:1px solid #555}button:disabled{opacity:.5}.screen{display:none}.screen.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}.msg{min-height:20px;color:#ccc;font-size:13px}.item{padding:12px 0;border-bottom:1px solid #333;overflow-wrap:anywhere}.nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #444;padding:8px 3px calc(8px + env(safe-area-inset-bottom));grid-template-columns:repeat(4,1fr);z-index:5}.nav button{background:none;color:#aaa;margin:0;padding:9px 2px}.nav button.active{color:white}label{font-size:13px}.hidden{display:none!important}.pill{display:inline-block;border:1px solid #555;border-radius:20px;padding:4px 9px;color:#bbb;font-size:12px}
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#080808;color:#eee;font:15px Arial,sans-serif;padding-bottom:78px}header{padding:22px;text-align:center;border-bottom:1px solid #333}.logo{font-size:34px;letter-spacing:7px}.sub{font-size:11px;letter-spacing:4px;color:#999;margin-top:8px}main{max-width:900px;margin:auto;padding:18px}h1,h2,h3{font-weight:400;letter-spacing:1.5px}h1{font-size:23px}h2{font-size:18px}.muted,small{color:#999}.card{background:#141414;border:1px solid #333;border-radius:10px;padding:17px;margin:13px 0}input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;background:#090909;color:#fff;border:1px solid #555;border-radius:5px}textarea{min-height:85px}button{padding:11px 15px;margin:4px 5px 4px 0;background:#eee;color:#111;border:0;border-radius:5px;cursor:pointer}button.secondary{background:#222;color:#eee;border:1px solid #555}button:disabled{opacity:.5}.screen{display:none}.screen.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}.msg{min-height:20px;color:#ccc;font-size:13px}.item{padding:12px 0;border-bottom:1px solid #333;overflow-wrap:anywhere}.nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #444;padding:8px 3px calc(8px + env(safe-area-inset-bottom));grid-template-columns:repeat(4,1fr);z-index:5}.nav button{background:none;color:#aaa;margin:0;padding:9px 2px}.nav button.active{color:white}label{font-size:13px}.hidden{display:none!important}.pill{display:inline-block;border:1px solid #555;border-radius:20px;padding:4px 9px;color:#bbb;font-size:12px}.stat{font-size:26px;margin:8px 0}
 </style>
 </head>
 <body>
 <header><div class="logo">ON:E</div><div class="sub">ENTERTAINMENT</div></header>
 <main>
-<section id="home" class="screen active">
-<h1>ONE DREAM. ONE STAGE. ONE FUTURE.</h1><p class="muted">Welcome to ON:E Entertainment.</p>
-<div class="card"><h2>Trainee access</h2><p>Register or sign in to your trainee account.</p><button onclick="show('register')">TRAINEE REGISTRATION</button><button class="secondary" onclick="show('login')">SIGN IN</button></div>
-<div class="card"><h2>Staff & artist access</h2><button onclick="show('login')">STAFF / ARTIST SIGN IN</button></div>
-</section>
-
+<section id="home" class="screen active"><h1>ONE DREAM. ONE STAGE. ONE FUTURE.</h1><p class="muted">Welcome to ON:E Entertainment.</p><div class="card"><h2>Trainee access</h2><p>Register or sign in to your trainee account.</p><button onclick="show('register')">TRAINEE REGISTRATION</button><button class="secondary" onclick="show('login')">SIGN IN</button></div><div class="card"><h2>Staff & artist access</h2><button onclick="show('login')">STAFF / ARTIST SIGN IN</button></div></section>
 <section id="register" class="screen"><h1>TRAINEE REGISTRATION</h1><div class="card">
-<label>Full name</label><input id="fullName" autocomplete="name">
-<label>Email</label><input id="regEmail" type="email" autocomplete="email">
-<label>Password (at least 8 characters)</label><input id="regPassword" type="password" autocomplete="new-password">
-<label>Confirm password</label><input id="confirmPassword" type="password">
-<label>Age</label><input id="age" type="number" min="13" max="100">
-<label>Gender</label><select id="gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select>
-<label>Country</label><input id="country">
-<label>City</label><input id="city">
-<label>Main interest</label><select id="interest"><option value="">Select</option><option>Vocal</option><option>Dance</option><option>Rap</option><option>Performance</option><option>Stage Presence</option><option>Multiple Skills</option></select>
-<label>Strongest skill</label><select id="strongest"><option value="">Select</option><option>Vocal</option><option>Dance</option><option>Rap</option><option>Performance</option><option>Stage Presence</option></select>
-<label>Other skills</label><div id="skills"><label><input type="checkbox" value="Vocal"> Vocal</label> <label><input type="checkbox" value="Dance"> Dance</label> <label><input type="checkbox" value="Rap"> Rap</label> <label><input type="checkbox" value="Performance"> Performance</label> <label><input type="checkbox" value="Stage Presence"> Stage Presence</label> <label><input type="checkbox" value="Camera Content"> Camera Content</label></div>
-<label>Training consistency</label><select id="consistency"><option value="">Select</option><option>Daily</option><option>4–5 days a week</option><option>2–3 days a week</option></select>
-<label>Why do you want to join?</label><textarea id="motivation"></textarea>
-<label><input id="commitment" type="checkbox" style="width:auto"> I understand that I may be asked to participate in evaluations.</label>
-<p class="muted">Applicants aged 13–17 need parent or guardian consent before participating.</p>
-<button id="registerBtn" onclick="registerTrainee()">CREATE ACCOUNT</button><p id="registerMsg" class="msg"></p><button class="secondary" onclick="show('home')">BACK</button>
-</div></section>
-
-<section id="login" class="screen"><h1>SIGN IN</h1><div class="card">
-<label>Email</label><input id="loginEmail" type="email" autocomplete="username">
-<label>Password</label><input id="loginPassword" type="password" autocomplete="current-password">
-<button id="loginBtn" onclick="login()">SIGN IN</button><button class="secondary" onclick="googleLogin()">CONTINUE WITH GOOGLE</button><button class="secondary" onclick="resetPassword()">RESET PASSWORD</button>
-<p id="loginMsg" class="msg"></p><button class="secondary" onclick="show('home')">BACK</button>
-</div></section>
-
-<section id="dashboard" class="screen"><h1 id="welcome">WELCOME</h1><p id="accountRole" class="muted"></p>
-<div class="card" id="mainPanel"><h2>HOME</h2><p class="muted">Your ON:E dashboard.</p><button onclick="loadAnnouncements()">LATEST ANNOUNCEMENTS</button><button onclick="claimPoints()">CLAIM DAILY 5 POINTS</button><p id="pointsMsg" class="msg"></p></div>
-<div class="card"><h2>YOUR APP</h2><div class="grid">
-<button onclick="loadSchedules()">Schedules</button><button onclick="loadGroups()">Training groups</button><button onclick="loadArtists()">Artists</button><button onclick="loadPosts()">Community posts</button><button onclick="loadPoints()">Points & rewards</button><button onclick="show('practice')">Practice submission</button><button onclick="loadNotifications()">Notifications</button><button id="managementButton" class="secondary hidden" onclick="show('management')">Management</button>
-</div></div><button class="secondary" onclick="logout()">LOG OUT</button></section>
-
+<label>Full name</label><input id="fullName" autocomplete="name"><label>Email</label><input id="regEmail" type="email" autocomplete="email"><label>Password (at least 8 characters)</label><input id="regPassword" type="password" autocomplete="new-password"><label>Confirm password</label><input id="confirmPassword" type="password"><label>Age</label><input id="age" type="number" min="13" max="100"><label>Gender</label><select id="gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select><label>Country</label><input id="country"><label>City</label><input id="city"><label>Main interest</label><select id="interest"><option value="">Select</option><option>Vocal</option><option>Dance</option><option>Rap</option><option>Performance</option><option>Stage Presence</option><option>Multiple Skills</option></select><label>Strongest skill</label><select id="strongest"><option value="">Select</option><option>Vocal</option><option>Dance</option><option>Rap</option><option>Performance</option><option>Stage Presence</option></select><label>Other skills</label><div id="skills"><label><input type="checkbox" value="Vocal" style="width:auto"> Vocal</label> <label><input type="checkbox" value="Dance" style="width:auto"> Dance</label> <label><input type="checkbox" value="Rap" style="width:auto"> Rap</label> <label><input type="checkbox" value="Performance" style="width:auto"> Performance</label> <label><input type="checkbox" value="Stage Presence" style="width:auto"> Stage Presence</label> <label><input type="checkbox" value="Camera Content" style="width:auto"> Camera Content</label></div><label>Training consistency</label><select id="consistency"><option value="">Select</option><option>Daily</option><option>4–5 days a week</option><option>2–3 days a week</option></select><label>Why do you want to join?</label><textarea id="motivation"></textarea><label><input id="commitment" type="checkbox" style="width:auto"> I understand that I may be asked to participate in evaluations.</label><p class="muted">Applicants aged 13–17 need parent or guardian consent before participating.</p><button id="registerBtn" onclick="registerTrainee()">CREATE ACCOUNT</button><p id="registerMsg" class="msg"></p><button class="secondary" onclick="show('home')">BACK</button></div></section>
+<section id="login" class="screen"><h1>SIGN IN</h1><div class="card"><label>Email</label><input id="loginEmail" type="email" autocomplete="username"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password"><button id="loginBtn" onclick="login()">SIGN IN</button><button class="secondary" onclick="googleLogin()">CONTINUE WITH GOOGLE</button><button class="secondary" onclick="resetPassword()">RESET PASSWORD</button><p id="loginMsg" class="msg"></p><button class="secondary" onclick="show('home')">BACK</button></div></section>
+<section id="dashboard" class="screen"><h1 id="welcome">WELCOME</h1><p id="accountRole" class="muted"></p><div class="card" id="mainPanel"><h2>HOME</h2><p class="muted">Your ON:E dashboard.</p><button onclick="loadAnnouncements()">LATEST ANNOUNCEMENTS</button><button onclick="claimPoints()">CLAIM DAILY 5 POINTS</button><p id="pointsMsg" class="msg"></p></div><div class="card"><h2>YOUR APP</h2><div class="grid"><button onclick="loadSchedules()">Schedules</button><button onclick="loadGroups()">Training groups</button><button onclick="loadArtists()">Artists</button><button onclick="loadPosts()">Community posts</button><button onclick="loadPoints()">Points & rewards</button><button onclick="show('practice')">Practice submission</button><button onclick="loadNotifications()">Notifications</button><button id="managementButton" class="secondary hidden" onclick="show('management')">Management</button></div></div><button class="secondary" onclick="logout()">LOG OUT</button></section>
+<section id="rewards" class="screen"><h1>POINTS & REWARDS</h1><div class="card"><p class="muted">Your points balance</p><div class="stat" id="pointsBalance">— points</div><p id="streakValue" class="muted">Current streak: —</p><button onclick="claimPoints()">CLAIM DAILY 5 POINTS</button><p id="pointsMsg2" class="msg"></p></div><div class="card"><h2>REDEEM ARTIST ACCESS</h2><p>Redeem 50 points for a 10-minute access window.</p><label>Choose artist group</label><select id="rewardArtistGroup"><option value="BLACKVEIL">BLACKVEIL</option><option value="MAEIM">MAEIM</option></select><button id="redeemButton" onclick="redeemArtistAccess()">REDEEM 50 POINTS</button><p id="redeemMsg" class="msg"></p></div><div class="card"><h2>REDEMPTION HISTORY</h2><div id="redemptionHistory" class="muted">Loading…</div></div><div class="card"><h2>ACTIVE ACCESS WINDOWS</h2><div id="activeWindows" class="muted">Loading…</div></div><button class="secondary" onclick="show('dashboard')">BACK</button></section>
 <section id="practice" class="screen"><h1>PRACTICE SUBMISSION</h1><div class="card"><label>Category</label><select id="practiceCategory"><option>Vocal</option><option>Dance</option><option>Rap</option><option>Performance</option></select><label>Audio/video file (max 50 MB)</label><input id="practiceFile" type="file" accept="audio/*,video/*"><button onclick="uploadPractice()">UPLOAD PRACTICE</button><p id="practiceMsg" class="msg"></p><button class="secondary" onclick="show('dashboard')">BACK</button></div></section>
-
-<section id="management" class="screen"><h1>MANAGEMENT</h1><div class="card"><h2>Create announcement</h2><input id="announcementTitle" placeholder="Title"><textarea id="announcementBody" placeholder="Details"></textarea><button onclick="createAnnouncement()">PUBLISH</button><p id="announcementMsg" class="msg"></p></div>
-<div class="card"><h2>Create training schedule</h2><input id="scheduleTitle" placeholder="Schedule title"><input id="scheduleDate" type="date"><input id="scheduleTime" type="time"><input id="scheduleGroup" placeholder="Assigned group ID/name"><textarea id="scheduleDetails" placeholder="Instructions"></textarea><button onclick="createSchedule()">SAVE SCHEDULE</button><p id="scheduleMsg" class="msg"></p></div><button class="secondary" onclick="show('dashboard')">BACK</button></section>
-<div class="card">
-  <h2>Create Training Group</h2>
-
-  <label>Group Name</label>
-  <input id="newGroupName" placeholder="Enter group name">
-
-  <label>Category</label>
-  <select id="newGroupCategory">
-    <option value="">Select category</option>
-    <option value="Vocal">Vocal</option>
-    <option value="Dance">Dance</option>
-    <option value="Rap">Rap</option>
-    <option value="Performance">Performance</option>
-  </select>
-
-  <button onclick="createTrainingGroup()">CREATE GROUP</button>
-  <p id="groupCreateMsg" class="msg"></p>
-</div>
+<section id="management" class="screen"><h1>MANAGEMENT</h1><div class="card"><h2>Create announcement</h2><input id="announcementTitle" placeholder="Title"><textarea id="announcementBody" placeholder="Details"></textarea><button onclick="createAnnouncement()">PUBLISH</button><p id="announcementMsg" class="msg"></p></div><div class="card"><h2>Create training schedule</h2><input id="scheduleTitle" placeholder="Schedule title"><input id="scheduleDate" type="date"><input id="scheduleTime" type="time"><input id="scheduleGroup" placeholder="Assigned group ID/name"><textarea id="scheduleDetails" placeholder="Instructions"></textarea><button onclick="createSchedule()">SAVE SCHEDULE</button><p id="scheduleMsg" class="msg"></p></div><div class="card"><h2>Create Training Group</h2><label>Group Name</label><input id="newGroupName" placeholder="Enter group name"><label>Category</label><select id="newGroupCategory"><option value="">Select category</option><option value="Vocal">Vocal</option><option value="Dance">Dance</option><option value="Rap">Rap</option><option value="Performance">Performance</option></select><button onclick="createTrainingGroup()">CREATE GROUP</button><p id="groupCreateMsg" class="msg"></p></div><button class="secondary" onclick="show('dashboard')">BACK</button></section>
 </main>
 <nav id="bottomNav" class="nav"><button id="navHome" class="active" onclick="navHome()">⌂<br>Home</button><button onclick="loadGroups()">▤<br>Groups</button><button onclick="loadArtists()">☆<br>Artists</button><button onclick="showProfile()">○<br>Profile</button></nav>
 <script>
@@ -79,87 +27,26 @@ const SUPABASE_URL="https://yhkblldruopgtiksdxrf.supabase.co";
 const SUPABASE_KEY="sb_publishable_MybSHVuvwWWXORzoj6O_AA__x7D6gbp";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null,currentProfile=null,currentRole="trainee";
-const $=id=>document.getElementById(id), val=id=>$(id).value.trim();
-function say(id,t){$(id).textContent=t}
-function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");$("bottomNav").style.display=currentUser&&id==="dashboard"?"grid":"none";window.scrollTo(0,0)}
-function navHome(){show("dashboard");renderPanel("<h2>HOME</h2><p class='muted'>Your ON:E dashboard.</p><button onclick='loadAnnouncements()'>LATEST ANNOUNCEMENTS</button><button onclick='claimPoints()'>CLAIM DAILY 5 POINTS</button><p id='pointsMsg' class='msg'></p>")}
+const $=id=>document.getElementById(id),val=id=>$(id).value.trim();
+function say(id,t){if($(id))$(id).textContent=t}
+function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");$("bottomNav").style.display=currentUser&&["dashboard","rewards","practice"].includes(id)?"grid":"none";window.scrollTo(0,0)}
+function navHome(){show("dashboard");renderPanel("<h2>HOME</h2><p class='muted'>Your ON:E dashboard.</p><button onclick='loadAnnouncements()'>LATEST ANNOUNCEMENTS</button><button onclick='claimPoints()'>CLAIM DAILY 5 POINTS</button><button onclick='openRewards()'>POINTS & REWARDS</button><p id='pointsMsg' class='msg'></p>")}
 function renderPanel(html){$("mainPanel").innerHTML=html}
-async function registerTrainee(){
- const name=val("fullName"),email=val("regEmail"),password=$("regPassword").value,confirm=$("confirmPassword").value,age=Number(val("age"));
- const gender=val("gender"),country=val("country"),city=val("city"),interest=val("interest"),strongest=val("strongest"),consistency=val("consistency"),motivation=val("motivation"),commitment=$("commitment").checked,other=[...document.querySelectorAll("#skills input:checked")].map(x=>x.value);
- if(!name||!email||!password||!confirm||!age||!gender||!country||!city||!interest||!strongest||!consistency||!motivation)return say("registerMsg","Please complete all required fields.");
- if(age<13)return say("registerMsg","Applicants must be at least 13 years old.");
- if(password.length<8)return say("registerMsg","Use at least 8 characters.");
- if(password!==confirm)return say("registerMsg","Passwords do not match.");
- if(!commitment)return say("registerMsg","Please confirm the evaluation commitment.");
- $("registerBtn").disabled=true;say("registerMsg","Creating account...");
- const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{account_type:"trainee",full_name:name,age,gender,country,city,main_interest:interest,strongest_skill:strongest,other_skills:other,training_consistency:consistency,evaluation_commitment:commitment,motivation}}});
- $("registerBtn").disabled=false;
- if(error)return say("registerMsg",error.message);
- if(data.session)await openAccount(data.user);else say("registerMsg","Account created. Check your email for the confirmation link, then sign in.");
-}
+async function registerTrainee(){const name=val("fullName"),email=val("regEmail"),password=$("regPassword").value,confirm=$("confirmPassword").value,age=Number(val("age"));const gender=val("gender"),country=val("country"),city=val("city"),interest=val("interest"),strongest=val("strongest"),consistency=val("consistency"),motivation=val("motivation"),commitment=$("commitment").checked,other=[...document.querySelectorAll("#skills input:checked")].map(x=>x.value);if(!name||!email||!password||!confirm||!age||!gender||!country||!city||!interest||!strongest||!consistency||!motivation)return say("registerMsg","Please complete all required fields.");if(age<13)return say("registerMsg","Applicants must be at least 13 years old.");if(password.length<8)return say("registerMsg","Use at least 8 characters.");if(password!==confirm)return say("registerMsg","Passwords do not match.");if(!commitment)return say("registerMsg","Please confirm the evaluation commitment.");$("registerBtn").disabled=true;say("registerMsg","Creating account...");const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{account_type:"trainee",full_name:name,age,gender,country,city,main_interest:interest,strongest_skill:strongest,other_skills:other,training_consistency:consistency,evaluation_commitment:commitment,motivation}}});$("registerBtn").disabled=false;if(error)return say("registerMsg",error.message);if(data.session)await openAccount(data.user);else say("registerMsg","Account created. Check your email for the confirmation link, then sign in.")}
 async function login(){const email=val("loginEmail"),password=$("loginPassword").value;if(!email||!password)return say("loginMsg","Enter email and password.");$("loginBtn").disabled=true;const {data,error}=await db.auth.signInWithPassword({email,password});$("loginBtn").disabled=false;if(error)return say("loginMsg",error.message);await openAccount(data.user)}
 async function googleLogin(){const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)say("loginMsg",error.message)}
 async function resetPassword(){const email=val("loginEmail");if(!email)return say("loginMsg","Enter your email first.");const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});say("loginMsg",error?error.message:"If the account exists, a reset email will be sent.")}
-async function openAccount(user){
- currentUser=user;currentProfile=null;currentRole="trainee";
- const results=await Promise.all(["staff_profiles","artist_profiles","trainee_profiles"].map(t=>db.from(t).select("*").eq("user_id",user.id).maybeSingle()));
- const [staff,artist,trainee]=results;
- if(staff.error||artist.error||trainee.error){say("loginMsg","Profile lookup error: "+(staff.error||artist.error||trainee.error).message);return show("login")}
- if(staff.data){currentProfile=staff.data;currentRole="staff"}else if(artist.data){currentProfile=artist.data;currentRole="artist"}else if(trainee.data){currentProfile=trainee.data;currentRole="trainee"}else{say("loginMsg","Your account exists, but its profile row was not found. Management/database profile setup is needed.");return show("login")}
- const name=currentProfile.full_name||currentProfile.artist_name||currentProfile.name||user.email;
- $("welcome").textContent="WELCOME, "+name;$("accountRole").textContent="ACCOUNT: "+currentRole.toUpperCase();
- const role=String(currentProfile.role||"").toLowerCase(),manager=currentRole==="staff"&&["founder","ceo","admin","coordinator"].includes(role);
- $("managementButton").classList.toggle("hidden",!manager);show("dashboard");navHome();
-}
+async function openAccount(user){currentUser=user;currentProfile=null;currentRole="trainee";const results=await Promise.all(["staff_profiles","artist_profiles","trainee_profiles"].map(t=>db.from(t).select("*").eq("user_id",user.id).maybeSingle()));const [staff,artist,trainee]=results;if(staff.error||artist.error||trainee.error){say("loginMsg","Profile lookup error: "+(staff.error||artist.error||trainee.error).message);return show("login")}if(staff.data){currentProfile=staff.data;currentRole="staff"}else if(artist.data){currentProfile=artist.data;currentRole="artist"}else if(trainee.data){currentProfile=trainee.data;currentRole="trainee"}else{say("loginMsg","Your account exists, but its profile row was not found. Profile creation/trigger setup is still needed.");return show("login")}const name=currentProfile.full_name||currentProfile.artist_name||currentProfile.name||user.email;$("welcome").textContent="WELCOME, "+name;$("accountRole").textContent="ACCOUNT: "+currentRole.toUpperCase();const role=String(currentProfile.role||"").toLowerCase(),manager=currentRole==="staff"&&["founder","ceo","admin","coordinator"].includes(role);$("managementButton").classList.toggle("hidden",!manager);show("dashboard");navHome()}
+function isManager(){return currentRole==="staff"&&["founder","ceo","admin"].includes(String(currentProfile?.role||"").toLowerCase())}
 async function logout(){await db.auth.signOut();currentUser=null;currentProfile=null;currentRole="trainee";show("home")}
-async function loadTable(table,title,columns="*"){if(!currentUser)return show("login");renderPanel("<h2>"+title+"</h2><p>Loading...</p>");const {data,error}=await db.from(table).select(columns).limit(50);if(error){renderPanel("<h2>"+title+"</h2><p class='msg'></p>");$("mainPanel").querySelector(".msg").textContent=error.message;return}const box=document.createElement("div");box.innerHTML="<h2>"+title+"</h2>";if(!data?.length){box.innerHTML+="<p class='muted'>No records available.</p>"}else data.forEach(row=>{const d=document.createElement("div");d.className="item";d.textContent=Object.entries(row).filter(([k])=>!["user_id"].includes(k)).map(([k,v])=>k.replaceAll("_"," ")+": "+(Array.isArray(v)?v.join(", "):String(v??""))).join(" · ");box.appendChild(d)});$("mainPanel").replaceChildren(box)}
-async function loadSchedules(){await loadTable("training_schedules","SCHEDULES")}
-async function loadAnnouncements(){await loadTable("announcements","ANNOUNCEMENTS")}
-async function loadGroups(){show("dashboard");await loadTable("training_groups","TRAINING GROUPS")}
-async function loadArtists(){show("dashboard");await loadTable("artist_profiles","ARTISTS")}
-async function loadPosts(){await loadTable("social_posts","COMMUNITY POSTS")}
-async function loadNotifications(){await loadTable("notifications","NOTIFICATIONS")}
-async function loadPoints(){await loadTable("trainee_points","POINTS BALANCE")}
-async function claimPoints(){const {data,error}=await db.rpc("claim_daily_points");say("pointsMsg",error?error.message:JSON.stringify(data?.[0]||data))}
-async function uploadPractice(){const file=$("practiceFile").files[0];if(!file)return say("practiceMsg","Choose a file first.");if(!currentUser)return say("practiceMsg","Please sign in again.");if(file.size>50*1024*1024)return say("practiceMsg","File must be smaller than 50 MB.");say("practiceMsg","Uploading...");const path=currentUser.id+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const {data,error}=await db.storage.from("trainee-practice-submissions").upload(path,file);say("practiceMsg",error?error.message:"Upload complete: "+data.path+". Submission record workflow still needs connecting.")}
-async function createAnnouncement(){if(currentRole!=="staff")return say("announcementMsg","Staff access required.");const title=val("announcementTitle"),content=val("announcementBody");if(!title||!content)return say("announcementMsg","Enter title and details.");const {error}=await db.from("announcements").insert({title,content,created_by:currentUser.id});say("announcementMsg",error?error.message:"Announcement saved.")}
-async function createSchedule(){if(currentRole!=="staff")return say("scheduleMsg","Staff access required.");const title=val("scheduleTitle"),date=val("scheduleDate"),time=val("scheduleTime"),group=val("scheduleGroup"),description=val("scheduleDetails");if(!title||!date||!time||!group)return say("scheduleMsg","Complete title, date, time and group.");const {error}=await db.from("training_schedules").insert({title,schedule_date:date,schedule_time:time,group_name:group,description,created_by:currentUser.id});say("scheduleMsg",error?error.message:"Schedule saved.")}
-async function showProfile(){if(!currentUser)return;const table=currentRole==="staff"?"staff_profiles":currentRole==="artist"?"artist_profiles":"trainee_profiles";const {data,error}=await db.from(table).select("*").eq("user_id",currentUser.id).maybeSingle();if(error)return renderPanel("<h2>PROFILE</h2><p>"+error.message+"</p>");const box=document.createElement("div");box.innerHTML="<h2>MY PROFILE</h2>";Object.entries(data||{}).filter(([k])=>k!=="user_id").forEach(([k,v])=>{const p=document.createElement("p");p.textContent=k.replaceAll("_"," ")+": "+(Array.isArray(v)?v.join(", "):String(v??""));box.appendChild(p)});renderPanel("");$("mainPanel").replaceChildren(box);show("dashboard")}
-async function createTrainingGroup() {
-  if (!currentUser) {
-    return say("groupCreateMsg", "Please sign in first.");
-  }
-
-  if (!["founder", "ceo", "admin"].includes(currentRole)) {
-    return say("groupCreateMsg", "Management access required.");
-  }
-
-  const name = val("newGroupName");
-  const category = val("newGroupCategory");
-
-  if (!name || !category) {
-    return say("groupCreateMsg", "Enter both fields.");
-  }
-
-  say("groupCreateMsg", "Creating group...");
-
-  const { error } = await db
-    .from("training_groups")
-    .insert({ name: name, category: category });
-
-  if (error) {
-    return say("groupCreateMsg", error.message);
-  }
-
-  say("groupCreateMsg", "Group created successfully!");
-  document.getElementById("newGroupName").value = "";
-  document.getElementById("newGroupCategory").value = "";
-
-  await loadGroups();
-}
- db.auth.onAuthStateChange(async(event,session)=>{if(event==="SIGNED_IN"&&session?.user&&!currentUser)await openAccount(session.user)});
-(async()=>{const {data}=await db.auth.getSession();if(data.session)await openAccount(data.session.user)})();
-</script>
-</body>
-</html>
+async function loadTable(table,title,columns="*"){if(!currentUser)return show("login");renderPanel("<h2>"+title+"</h2><p>Loading...</p>");const {data,error}=await db.from(table).select(columns).limit(50);if(error){renderPanel("<h2>"+title+"</h2><p class='msg'></p>");$("mainPanel").querySelector(".msg").textContent=error.message;return}const box=document.createElement("div");box.innerHTML="<h2>"+title+"</h2>";if(!data?.length)box.innerHTML+="<p class='muted'>No records available.</p>";else data.forEach(row=>{const d=document.createElement("div");d.className="item";d.textContent=Object.entries(row).filter(([k])=>!['user_id'].includes(k)).map(([k,v])=>k.replaceAll("_"," ")+": "+(Array.isArray(v)?v.join(", "):String(v??""))).join(" · ");box.appendChild(d)});$("mainPanel").replaceChildren(box)}
+async function loadSchedules(){await loadTable("training_schedules","SCHEDULES")}async function loadAnnouncements(){await loadTable("announcements","ANNOUNCEMENTS")}async function loadGroups(){show("dashboard");await loadTable("training_groups","TRAINING GROUPS")}async function loadArtists(){show("dashboard");await loadTable("artist_profiles","ARTISTS")}async function loadPosts(){await loadTable("social_posts","COMMUNITY POSTS")}async function loadNotifications(){await loadTable("notifications","NOTIFICATIONS")}
+async function openRewards(){show("rewards");await refreshRewards()}
+async function refreshRewards(){if(!currentUser)return;const {data:points,error}=await db.from("trainee_points").select("points_balance,current_streak,last_visit_date").eq("user_id",currentUser.id).maybeSingle();if(error){say("pointsBalance","Unavailable");say("streakValue",error.message)}else{say("pointsBalance",(points?.points_balance??0)+" points");say("streakValue","Current streak: "+(points?.current_streak??0)+" days")}const {data:history,error:he}=await db.from("reward_redemptions").select("id,artist_group,access_minutes,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(10);say("redemptionHistory",he?he.message:history?.length?history.map(x=>`${x.artist_group} · ${x.access_minutes} minutes · ${x.status} · ${new Date(x.created_at).toLocaleString()}`).join("\n"):"No redemptions yet.");const {data:windows,error:we}=await db.from("artist_access_windows").select("artist_group,starts_at,expires_at").eq("trainee_id",currentUser.id).gt("expires_at",new Date().toISOString()).order("expires_at");say("activeWindows",we?we.message:windows?.length?windows.map(x=>`${x.artist_group} · expires ${new Date(x.expires_at).toLocaleString()}`).join("\n"):"No active access windows.")}
+async function loadPoints(){await openRewards()}
+async function claimPoints(){if(!currentUser)return show("login");say("pointsMsg","Claiming daily points...");say("pointsMsg2","Claiming daily points...");const {data,error}=await db.rpc("claim_daily_points");const message=error?error.message:(Array.isArray(data)?JSON.stringify(data[0]):JSON.stringify(data));say("pointsMsg",message);say("pointsMsg2",message);if(!error)await refreshRewards()}
+async function redeemArtistAccess(){if(!currentUser)return show("login");const group=val("rewardArtistGroup");$("redeemButton").disabled=true;say("redeemMsg","Processing redemption...");const {data,error}=await db.rpc("redeem_artist_access",{p_artist_group:group});$("redeemButton").disabled=false;if(error){say("redeemMsg",error.message);return}say("redeemMsg","Redemption request completed. Refreshing your balance and access status.");await refreshRewards();if(data)say("redeemMsg","Redemption result: "+JSON.stringify(data))}
+async function uploadPractice(){const file=$("practiceFile").files[0];if(!file)return say("practiceMsg","Choose a file first.");if(!currentUser)return say("practiceMsg","Please sign in again.");if(file.size>50*1024*1024)return say("practiceMsg","File must be smaller than 50 MB.");say("practiceMsg","Uploading...");const path=currentUser.id+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const {data,error}=await db.storage.from("trainee-practice-submissions").upload(path,file);say("practiceMsg",error?error.message:"File uploaded to storage: "+data.path+". A linked submission record is not yet created.")}
+async function createAnnouncement(){if(!isManager())return say("announcementMsg","Founder/CEO/admin access required.");const title=val("announcementTitle"),content=val("announcementBody");if(!title||!content)return say("announcementMsg","Enter title and details.");const {error}=await db.from("announcements").insert({title,content,created_by:currentUser.id});say("announcementMsg",error?error.message:"Announcement saved.")}
+async function createSchedule(){if(!isManager())return say("scheduleMsg","Founder/CEO/admin access required.");const title=val("scheduleTitle"),date=val("scheduleDate"),time=val("scheduleTime"),group=val("scheduleGroup"),description=val("scheduleDetails");if(!title||!date||!time||!group)return say("scheduleMsg","Complete title, date, time and group.");const {error}=await db.from("training_schedules").insert({title,schedule_date:date,schedule_time:time,group_name:group,description,created_by:currentUser.id});say("scheduleMsg",error?error.message:"Schedule saved.")}
+async function showProfile(){if(!currentUser)return;const table=currentRole==="staff"?"staff_profiles":currentRole==="artist"?"artist_profiles":"trainee_profiles";const {data,error}=await db.from(table).selec
